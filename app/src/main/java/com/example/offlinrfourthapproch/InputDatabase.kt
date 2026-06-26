@@ -1,0 +1,9 @@
+package com.example.offlinrfourthapproch
+
+import androidx.room.Database
+import androidx.room.RoomDatabase
+
+@Database(entities = [Input::class], version = 1, exportSchema = false)
+abstract class InputDatabase : RoomDatabase() {
+    abstract fun InputDao(): InputDao
+}
