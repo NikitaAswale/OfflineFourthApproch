@@ -13,4 +13,8 @@ interface InputDao {
 
     @Insert()
     suspend fun getInsert(input: Input)
+
+    @Query("DELETE FROM Input WHERE id = :id")
+    suspend fun deleteInputById(id: Long)
+
 }

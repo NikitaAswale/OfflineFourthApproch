@@ -11,6 +11,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.offlinrfourthapproch.ui.theme.OfflinrFourthApprochTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -21,8 +24,24 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             OfflinrFourthApprochTheme {
-                CreateProfile_UI()
+                NavComponent()
             }
+        }
+    }
+}
+
+@Composable
+fun NavComponent() {
+
+    val navController = rememberNavController() // to define the state of the navigation
+
+    NavHost(navController = navController, startDestination = "CreateProfile"){
+        composable("CreateProfile"){
+            CreateProfile_UI(navController = navController)
+        }
+
+        composable("ProfileUI"){
+            ProfileUI(navController = navController)
         }
     }
 }

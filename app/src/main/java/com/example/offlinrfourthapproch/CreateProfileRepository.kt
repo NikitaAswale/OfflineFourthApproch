@@ -19,4 +19,8 @@ class CreateProfileRepository @Inject constructor(
             )
         )
     }
+
+    suspend fun deleteInputById(id: Long) {
+        inputDao.deleteInputById(id)
+    }
 }

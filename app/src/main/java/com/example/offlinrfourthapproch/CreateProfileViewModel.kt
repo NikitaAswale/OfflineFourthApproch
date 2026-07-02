@@ -31,4 +31,9 @@ class CreateProfileViewModel @Inject constructor(
         }
     }
 
+    fun deleteNotes(id: Long) {
+        viewModelScope.launch {
+            repository.deleteInputById(id)
+        }
+    }
 }
