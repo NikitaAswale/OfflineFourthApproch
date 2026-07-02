@@ -55,7 +55,9 @@ fun ProfileUI(viewModel: CreateProfileViewModel = hiltViewModel(), navController
     val input by viewModel.input.collectAsStateWithLifecycle()
     Scaffold(topBar = {
         TopAppBar(
+
             title = {
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
