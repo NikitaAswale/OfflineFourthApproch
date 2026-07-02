@@ -35,6 +35,7 @@ import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -52,14 +53,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CreateProfile_UI(viewModel: CreateProfileViewModel = viewModel()) {
-
-    //val input by viewModel.input.collectAsStateWithLifecycle()
+fun CreateProfile_UI(viewModel: CreateProfileViewModel = hiltViewModel(), navController: NavController) {
 
     Scaffold(topBar = {
         TopAppBar(
@@ -146,6 +147,7 @@ fun CreateProfile_UI(viewModel: CreateProfileViewModel = viewModel()) {
                 onAddNote = { username, phonenumber, Gender, profession ->
                     viewModel.insertInput(username, phonenumber, Gender, profession)
                 },
+                navController
             )
         }
     }
@@ -154,7 +156,8 @@ fun CreateProfile_UI(viewModel: CreateProfileViewModel = viewModel()) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun UserInput(
-    onAddNote: (String, Int, String, String) -> Unit
+    onAddNote: (String, Int, String, String) -> Unit,
+    navController: NavController
 ) {
     var name by remember { mutableStateOf("") }
     var phone_no by remember { mutableStateOf("") }
@@ -209,15 +212,23 @@ fun UserInput(
                     )
                 },
                 isError = isError,
+                supportingText = {
+                    if (isError) {
+                        Text("This field is required")
+                    }
+                },
                 leadingIcon = {
                     Icon(
                         Icons.Outlined.Person, contentDescription = "",
                         tint = Color.Gray
                     )
                 },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(Color.White)
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = Color.White,
+                    unfocusedContainerColor = Color.White,
+                    errorContainerColor = Color(0xFFFFEBEE)
+                ),
+                modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(Modifier.height(12.dp))
@@ -243,15 +254,23 @@ fun UserInput(
                     )
                 },
                 isError = isError,
+                supportingText = {
+                    if (isError) {
+                        Text("This field is required")
+                    }
+                },
                 leadingIcon = {
                     Icon(
                         Icons.Outlined.Phone, contentDescription = "",
                         tint = Color.Gray
                     )
                 },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(Color.White)
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = Color.White,
+                    unfocusedContainerColor = Color.White,
+                    errorContainerColor = Color(0xFFFFEBEE)
+                ),
+                modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(Modifier.height(12.dp))
@@ -282,18 +301,21 @@ fun UserInput(
                     },
                     isError = isError,
                     supportingText = {
-                        if (isError)
-                        Text("This field is required",
-                            modifier = Modifier
-                                .background(Color.White))
+                        if (isError) {
+                            Text("This field is required")
+                        }
                     },
                     trailingIcon = {
                         ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
                     },
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White,
+                        errorContainerColor = Color(0xFFFFEBEE)
+                    ),
                     modifier = Modifier
                         .menuAnchor(MenuAnchorType.PrimaryNotEditable)
                         .fillMaxWidth()
-                        .background(Color.Transparent)
                 )
                 ExposedDropdownMenu(
                     expanded = expanded,
@@ -333,15 +355,23 @@ fun UserInput(
                     )
                 },
                 isError = isError,
+                supportingText = {
+                    if (isError) {
+                        Text("This field is required")
+                    }
+                },
                 leadingIcon = {
                     Icon(
                         Icons.Outlined.Info, contentDescription = "",
                         tint = Color.Gray
                     )
                 },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(Color.White)
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = Color.White,
+                    unfocusedContainerColor = Color.White,
+                    errorContainerColor = Color(0xFFFFEBEE)
+                ),
+                modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(Modifier.height(12.dp))
@@ -351,7 +381,9 @@ fun UserInput(
     Spacer(Modifier.height(12.dp))
 
     Button(
-        onClick = {},
+        onClick = {
+            navController.navigate("ProfileUI")
+        },
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 20.dp, end = 20.dp)
